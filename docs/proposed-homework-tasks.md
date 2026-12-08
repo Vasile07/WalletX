@@ -54,4 +54,4 @@ This list is a planning backlog. Individual task files should be created later u
 33. **Add Backend Tests** — Test authentication, authorization, wallets, deposits, and transfers.
 34. **Add Frontend Tests** — Test login, dashboard, deposits, transfers, and notifications.
 35. **Create Deployment Documentation** — Document setup, environment variables, and Docker Compose usage.
-36. **Implement User Profile Retrieval** — Expose the authenticated user's profile through `GET /users/me`.
+36. **Return User Profile with Authentication Responses** — Include the authenticated user's safe ID, name, and email alongside the single access token returned by login; do not add a second JWT or a profile endpoint for this purpose.

@@ -91,7 +91,6 @@ Public routes:
 
 - `POST /auth/register`
 - `POST /auth/login`
-- `GET /users/me`
 - `POST /wallets`
 - `GET /wallets`
 - `GET /wallets/{walletId}`
@@ -101,6 +100,8 @@ Public routes:
 - `GET /transfers`
 - `GET /transfers/{transferId}`
 - `GET /notifications` (or equivalent notification endpoint)
+
+Successful `POST /auth/login` responses include one signed access token and a safe `user` object with `id`, `name`, and `email`. The user object is frontend profile data; protected requests are authenticated and authorized using the access token.
 
 A simulated deposit request supplies a positive decimal `amount` and `currency: "RON"`.
 The Wallet Service locks the owner-scoped wallet row and persists the balance update and
