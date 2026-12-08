@@ -9,4 +9,5 @@ public class LoginResponse {
 
     private final String accessToken;
     private final String tokenType;
+    private final LoginUserResponse user;
 }

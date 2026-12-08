@@ -1,8 +1,9 @@
 package com.walletx.userservice.controller;
 
+import com.walletx.userservice.business.JwtService;
 import com.walletx.userservice.business.LoginRequest;
 import com.walletx.userservice.business.LoginResponse;
-import com.walletx.userservice.business.JwtService;
+import com.walletx.userservice.business.LoginUserResponse;
 import com.walletx.userservice.business.UserAuthenticationService;
 import com.walletx.userservice.business.UserRegistrationRequest;
 import com.walletx.userservice.business.UserRegistrationResponse;
@@ -87,8 +88,13 @@ class AuthControllerTests {
     }
 
     @Test
-    void logsInUserAndReturnsJwt() throws Exception {
-        LoginResponse response = new LoginResponse("jwt-token-value", "Bearer");
+    void logsInUserAndReturnsJwtWithSafeUserProfile() throws Exception {
+        UUID userId = UUID.randomUUID();
+        LoginResponse response = new LoginResponse(
+                "jwt-token-value",
+                "Bearer",
+                new LoginUserResponse(userId, "Ada Lovelace", "ada@example.com")
+        );
         when(userAuthenticationService.login(any(LoginRequest.class))).thenReturn(response);
 
         mockMvc.perform(post("/auth/login")
@@ -102,9 +108,11 @@ class AuthControllerTests {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.accessToken").value("jwt-token-value"))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
-                .andExpect(jsonPath("$.id").doesNotExist())
-                .andExpect(jsonPath("$.name").doesNotExist())
-                .andExpect(jsonPath("$.email").doesNotExist());
+                .andExpect(jsonPath("$.user.id").value(userId.toString()))
+                .andExpect(jsonPath("$.user.name").value("Ada Lovelace"))
+                .andExpect(jsonPath("$.user.email").value("ada@example.com"))
+                .andExpect(jsonPath("$.user.password").doesNotExist())
+                .andExpect(jsonPath("$.user.passwordHash").doesNotExist());
 
         verify(userAuthenticationService).login(any(LoginRequest.class));
     }

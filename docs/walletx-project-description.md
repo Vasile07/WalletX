@@ -45,7 +45,6 @@ Example endpoints:
 ```text
 POST /auth/register
 POST /auth/login
-GET  /users/me
 ```
 
 Example user:
@@ -57,6 +56,22 @@ Example user:
   "email": "john@example.com"
 }
 ```
+
+A successful login returns the access token and the user's safe profile fields:
+
+```json
+{
+  "accessToken": "<signed JWT>",
+  "tokenType": "Bearer",
+  "user": {
+    "id": "user-123",
+    "name": "John Doe",
+    "email": "john@example.com"
+  }
+}
+```
+
+The user object is for frontend session and display state. Protected API requests use the signed access token for authentication and authorization.
 
 ### 3.2 Wallet Service
 

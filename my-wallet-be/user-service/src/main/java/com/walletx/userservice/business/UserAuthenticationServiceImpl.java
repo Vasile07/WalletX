@@ -32,7 +32,8 @@ public class UserAuthenticationServiceImpl implements UserAuthenticationService 
         }
 
         String accessToken = jwtService.generateToken(user);
-        return new LoginResponse(accessToken, "Bearer");
+        LoginUserResponse loginUser = new LoginUserResponse(user.getId(), user.getName(), user.getEmail());
+        return new LoginResponse(accessToken, "Bearer", loginUser);
     }
 
     private ResponseStatusException invalidCredentials() {

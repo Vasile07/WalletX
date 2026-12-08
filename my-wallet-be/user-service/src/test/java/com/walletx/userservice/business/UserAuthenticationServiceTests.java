@@ -40,6 +40,9 @@ class UserAuthenticationServiceTests {
         assertEquals("ada@example.com", jwtService.extractEmail(response.getAccessToken()));
         assertEquals("Ada Lovelace", jwtService.extractName(response.getAccessToken()));
         assertEquals("Bearer", response.getTokenType());
+        assertEquals(user.getId(), response.getUser().getId());
+        assertEquals("Ada Lovelace", response.getUser().getName());
+        assertEquals("ada@example.com", response.getUser().getEmail());
     }
 
     @Test

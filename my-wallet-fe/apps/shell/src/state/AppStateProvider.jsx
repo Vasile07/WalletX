@@ -37,6 +37,26 @@ function getStoredUser() {
   )
 }
 
+function getUserProfile(value) {
+  const profile = value?.user ?? value
+  if (
+    typeof profile?.id !== 'string' ||
+    !profile.id.trim() ||
+    typeof profile.name !== 'string' ||
+    !profile.name.trim() ||
+    typeof profile.email !== 'string' ||
+    !profile.email.trim()
+  ) {
+    return null
+  }
+
+  return {
+    id: profile.id,
+    name: profile.name,
+    email: profile.email,
+  }
+}
+
 export function AppStateProvider({ children }) {
   const [token, setToken] = useState(() => getStoredToken())
   const [user, setUser] = useState(() => getStoredUser())
@@ -69,13 +89,13 @@ export function AppStateProvider({ children }) {
     })
 
     const nextToken = response?.token || response?.accessToken || response?.jwt
-    const nextUser = response?.user || {
-      name: response?.name || email.split('@')[0].replace(/[._-]/g, ' '),
-      email,
-    }
+    const nextUser = getUserProfile(response?.user)
 
     if (!nextToken) {
       throw new Error('Authentication response did not include a JWT.')
+    }
+    if (!nextUser) {
+      throw new Error('Authentication response did not include a valid user profile.')
     }
 
     persistSession(nextToken, nextUser)
@@ -89,9 +109,10 @@ export function AppStateProvider({ children }) {
     })
 
     const nextToken = response?.token || response?.accessToken || response?.jwt
-    const nextUser = response?.user || {
-      name: response?.name || name,
-      email: response?.email || email,
+    const nextUser = getUserProfile(response)
+
+    if (!nextUser) {
+      throw new Error('Registration response did not include a valid user profile.')
     }
 
     if (nextToken) {
